@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" role="img" aria-labelledby="title desc">
+<title id="title">Decoder architecture</title><desc id="desc">Token embeddings pass through 32 attention and sparse expert decoder blocks to the vocabulary head. Two of 108 routed experts are selected per token, alongside one shared expert.</desc>
+<defs><linearGradient id="paper" x2="1" y2="1"><stop stop-color="#F9FCFE"/><stop offset="1" stop-color="#EAF2F6"/></linearGradient></defs>
+<rect x=".5" y=".5" width="999" height="339" rx="20" fill="url(#paper)" stroke="#CFDFE8"/>
+<g font-family="Segoe UI, Noto Sans KR, Malgun Gothic, Arial, sans-serif">
+<text x="28" y="30" fill="#08786C" font-size="11" font-weight="700" letter-spacing="1.8">01 / ARCHITECTURE</text>
+<text x="28" y="62" fill="#142B3C" font-size="25" font-weight="700" >Decoder architecture</text>
+<text x="28" y="86" fill="#496476" font-size="14" font-weight="500" >32 blocks · GQA + sparse SwiGLU experts · tied vocabulary table</text>
+<rect x="28" y="160" width="150" height="80" rx="13" fill="#FFFFFF" stroke="#D3E1E8"/>
+<rect x="40" y="173" width="4" height="54" rx="2" fill="#087F73"/>
+<text x="54" y="193" fill="#172D40" font-size="18" font-weight="700" >Token IDs</text>
+<text x="54" y="217" fill="#486171" font-size="13" font-weight="500" >65,536 vocabulary</text>
+<rect x="202" y="160" width="160" height="80" rx="13" fill="#FFFFFF" stroke="#D3E1E8"/>
+<rect x="214" y="173" width="4" height="54" rx="2" fill="#087F73"/>
+<text x="228" y="193" fill="#172D40" font-size="18" font-weight="700" >Embedding</text>
+<text x="228" y="217" fill="#486171" font-size="13" font-weight="500" >Rank 1,024</text>
+<rect x="820" y="160" width="152" height="80" rx="13" fill="#FFFFFF" stroke="#D3E1E8"/>
+<rect x="832" y="173" width="4" height="54" rx="2" fill="#087F73"/>
+<text x="846" y="193" fill="#172D40" font-size="18" font-weight="700" >Output head</text>
+<text x="846" y="217" fill="#486171" font-size="13" font-weight="500" >Next-token logits</text>
+<rect x="386" y="110" width="410" height="205" rx="15" fill="#FFFFFF" stroke="#CBC5E9"/>
+<text x="404" y="140" fill="#43368C" font-size="19" font-weight="700" >Decoder × 32</text>
+<text x="404" y="163" fill="#486171" font-size="14" font-weight="500" >GQA · 10 Q / 2 KV · RoPE</text>
+<text x="404" y="190" fill="#486171" font-size="13" font-weight="600" >108 routed experts</text>
+<rect x="404" y="201" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="419" y="201" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="434" y="201" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="449" y="201" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="464" y="201" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="479" y="201" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="494" y="201" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="509" y="201" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="524" y="201" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="539" y="201" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="554" y="201" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="569" y="201" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="584" y="201" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="599" y="201" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="614" y="201" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="629" y="201" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="644" y="201" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="659" y="201" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="404" y="214" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="419" y="214" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="434" y="214" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="449" y="214" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="464" y="214" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="479" y="214" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="494" y="214" width="11" height="9" rx="2" fill="#6554B5"/>
+<rect x="509" y="214" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="524" y="214" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="539" y="214" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="554" y="214" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="569" y="214" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="584" y="214" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="599" y="214" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="614" y="214" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="629" y="214" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="644" y="214" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="659" y="214" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="404" y="227" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="419" y="227" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="434" y="227" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="449" y="227" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="464" y="227" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="479" y="227" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="494" y="227" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="509" y="227" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="524" y="227" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="539" y="227" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="554" y="227" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="569" y="227" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="584" y="227" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="599" y="227" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="614" y="227" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="629" y="227" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="644" y="227" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="659" y="227" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="404" y="240" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="419" y="240" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="434" y="240" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="449" y="240" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="464" y="240" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="479" y="240" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="494" y="240" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="509" y="240" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="524" y="240" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="539" y="240" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="554" y="240" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="569" y="240" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="584" y="240" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="599" y="240" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="614" y="240" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="629" y="240" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="644" y="240" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="659" y="240" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="404" y="253" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="419" y="253" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="434" y="253" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="449" y="253" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="464" y="253" width="11" height="9" rx="2" fill="#6554B5"/>
+<rect x="479" y="253" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="494" y="253" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="509" y="253" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="524" y="253" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="539" y="253" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="554" y="253" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="569" y="253" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="584" y="253" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="599" y="253" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="614" y="253" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="629" y="253" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="644" y="253" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="659" y="253" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="404" y="266" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="419" y="266" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="434" y="266" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="449" y="266" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="464" y="266" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="479" y="266" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="494" y="266" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="509" y="266" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="524" y="266" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="539" y="266" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="554" y="266" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="569" y="266" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="584" y="266" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="599" y="266" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="614" y="266" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="629" y="266" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="644" y="266" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="659" y="266" width="11" height="9" rx="2" fill="#DCE5EE"/>
+<rect x="688" y="200" width="90" height="77" rx="9" fill="#E3F4EF" stroke="#B8DDD3"/>
+<text x="699" y="226" fill="#08786C" font-size="13" font-weight="700" >Shared × 1</text>
+<text x="404" y="299" fill="#6554B5" font-size="12" font-weight="600" >2 selected per token</text>
+<path d="M180 200h19m-6 -5 6 5-6 5" fill="none" stroke="#628393" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M364 200h19m-6 -5 6 5-6 5" fill="none" stroke="#628393" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M798 200h19m-6 -5 6 5-6 5" fill="none" stroke="#628393" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="330" fill="#496476" font-size="12" font-weight="500" >Input and output share vocabulary weights.</text>
+</g>
+</svg>

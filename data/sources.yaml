@@ -1,0 +1,181 @@
+# Aether-8B-A500M base profile, sequence length 2048. The CLI scales preparation to the selected window.
+pretrain:
+  optimizer_steps: 1500000
+  token_target: 98256000000  # 1,500,000 updates x 32 sequences x 2,047 predictions
+  shard_tokens_approx: 1000000000
+  format: "uint16 shards with document boundaries and a resumable manifest"
+  mixture:
+    - name: HuggingFaceFW/fineweb-2
+      config: kor_Hang
+      split: train
+      language: Korean
+      url: https://huggingface.co/datasets/HuggingFaceFW/fineweb-2
+      license: ODC-By 1.0; CommonCrawl terms also apply
+      card_size: "48,613,120,582 word units; 60,874,355 docs; 98.50 GB disk (card v2.1.x)"
+      sampled_tokens_target: 49128000001
+      processing: "Use upstream deduplicated/filtered train; local NFC, length and null-byte filters (no safety/boilerplate filter yet)"
+    - name: HuggingFaceFW/fineweb
+      config: default
+      split: train
+      language: English
+      url: https://huggingface.co/datasets/HuggingFaceFW/fineweb
+      license: ODC-By 1.0; CommonCrawl terms also apply
+      card_size: "15T GPT-2 tokens in original release; latest card reports 18.5T+; full corpus exceeds project sample by far"
+      sampled_tokens_target: 49128000001
+      processing: "Use upstream deduplicated/filtered English train; local NFC, length and null-byte filters (no safety/boilerplate filter yet)"
+  tokenizer_corpus: "train-only samples from the two pretrain sources; keep every validation/test split excluded"
+# Relative draw weights after tokenization. At 5,000 x 32 these are exact row counts.
+sft_mix:
+  chat: 14000
+  dialogue: 10000
+  dolly: 10000
+  korean_writing: 10000
+  korean_general: 8000
+  translation: 6000
+  kosquad: 14000
+  qasc: 6000
+  nli: 8000
+  gsm8k: 6000
+  arithmetic: 12000
+  programs: 8000
+  python: 10000
+  mrc: 10000
+  long: 8000
+  review: 10000
+  general_review: 10000
+sft:
+  - name: royboy0416/ko-alpaca
+    group: korean_general
+    url: https://huggingface.co/datasets/royboy0416/ko-alpaca
+    license: CC BY 4.0 (HF card)
+    language: Korean
+    split: train
+    processing: "General Korean instructions; combine instruction and optional input, filter missing Korean and reserved tokens. Review upstream provenance and answer quality."
+  - name: coastral/korean-writing-style-instruct
+    group: korean_writing
+    url: https://huggingface.co/datasets/coastral/korean-writing-style-instruct
+    license: Apache-2.0 (HF card)
+    language: Korean
+    split: train
+    processing: "Synthetic Korean writing and style instructions; filter malformed turns and reserved tokens. Review factual quality before deployment."
+  - name: databricks/databricks-dolly-15k
+    group: dolly
+    url: https://huggingface.co/datasets/databricks/databricks-dolly-15k
+    license: CC BY-SA 3.0
+    language: English
+    size: "15,011 human-authored instruction/response examples"
+    split: train
+    use_tokens: measure after project tokenizer
+    processing: "Map instruction/context/response to role-formatted SFT; dedup and retain attribution"
+  - name: KETI-NLP/kor_squad_v2
+    group: kosquad
+    url: https://huggingface.co/datasets/KETI-NLP/kor_squad_v2
+    license: CC BY-SA 4.0
+    language: Korean
+    size: "130,319 train; 11,873 validation; 139.4 MB total card size"
+    split: train only
+    use_tokens: measure after project tokenizer
+    processing: "Map context/question/answer to extractive QA SFT; validation excluded from training"
+  - name: KETI-NLP/kor_qasc
+    group: qasc
+    url: https://huggingface.co/datasets/KETI-NLP/kor_qasc
+    license: CC BY 4.0
+    language: Korean
+    size: "8,130 train rows; 9,980 rows total, 2.39 MB"
+    split: train only
+    use_tokens: measure after project tokenizer
+    processing: "Map question/facts/multiple choice answer to reasoning SFT; inspect Korean translation quality and deduplicate"
+  - name: songys/ChatbotData
+    group: chat
+    url: https://huggingface.co/datasets/songys/ChatbotData
+    license: CC BY-SA 4.0 (HF card)
+    attribution: Youngsook Song, Chatbot_data_for_Korean v1.0 (2018)
+    language: Korean
+    split: train
+    processing: "Conversational Q/A. Preserve the HF card terms with the source."
+  - name: klue/klue
+    config: wos
+    group: dialogue
+    url: https://huggingface.co/datasets/klue/klue/viewer/wos/train
+    license: CC BY-SA 4.0
+    language: Korean
+    split: train
+    processing: "Keep alternating turns. Frame simulated service interactions as role play."
+  - name: klue/klue
+    config: nli
+    group: nli
+    url: https://huggingface.co/datasets/klue/klue/viewer/nli/train
+    license: CC BY-SA 4.0
+    language: Korean
+    split: train
+    processing: "Classify entailment, neutral and contradiction."
+  - name: klue/klue
+    config: mrc
+    group: mrc
+    url: https://huggingface.co/datasets/klue/klue/viewer/mrc/train
+    license: CC BY-SA 4.0
+    language: Korean
+    split: train
+    processing: "Reading comprehension with unanswerable examples and title writing."
+  - name: Moo/korean-parallel-corpora
+    group: translation
+    url: https://huggingface.co/datasets/Moo/korean-parallel-corpora
+    license: CC BY-SA 3.0 (HF card)
+    language: Korean and English
+    split: train
+    processing: "Bidirectional translation. Reject obvious mismatches. Inspect alignment and upstream rights before use."
+  - name: openai/gsm8k
+    config: main
+    group: gsm8k
+    url: https://huggingface.co/datasets/openai/gsm8k
+    license: MIT
+    language: English
+    split: train
+    processing: "Keep worked answers, remove calculator tags and format final answers."
+  - name: deepmind/code_contests
+    group: programs
+    url: https://huggingface.co/datasets/deepmind/code_contests
+    license: CC BY 4.0
+    language: English
+    split: train
+    processing: "At most one correct Python 3 and one C++ submission per problem. Never execute downloads."
+  - name: local-exercises
+    groups: [arithmetic, python, long, review]
+    license: MIT
+    language: Korean
+    split: train
+    size: "12,000 math, 10,000 Python, 8,000 table joins and 28,800 labeled self-check rows"
+    processing: "Deterministic rules in data/exercises.py. Test seeds and ranges are separate."
+  - name: local-verified-tasks
+    group: review
+    license: MIT
+    language: Korean
+    split: train
+    size: "2,000 arithmetic/Python cases and 1,000 record-copy cases, 18,000 labeled rows"
+    processing: "Deterministic arithmetic, Python and record-copy tasks in data.verified_tasks; test cases use separate numeric ranges."
+  - name: local-general-review
+    group: general_review
+    derived_from: [qasc, nli, gsm8k, translation, kosquad, mrc]
+    license: "Inherited per row from the public source row (license, source and source_revision fields)"
+    language: Korean and English
+    split: train
+    size: "Up to 2,000 cases per source group; six labeled rows per case"
+    processing: "data.general_review builds wrong answers by rule from each row: another choice or NLI label, a changed final number, a translation whose numbers no longer match, or another question's span or the no-answer reply for the same passage. Open-ended chat and writing rows are not used. A passage span can occasionally also answer the question."
+  - name: self-authored-seed
+    group: review
+    license: MIT
+    language: Korean
+    size: "8 cases, 48 accepted, correction and verifier-only rows"
+    split: train
+    processing: "Generate with data.verification_seed and deduplicate with other SFT sources"
+evaluation:
+  benchmark:
+    name: HAERAE-HUB/HAE_RAE_BENCH_1.1
+    url: https://huggingface.co/datasets/HAERAE-HUB/HAE_RAE_BENCH_1.1
+    license: CC BY-NC-ND 4.0
+    language: Korean
+    split: test
+    subset: correct_definition_matching
+    use: non-commercial evaluation only; do not redistribute benchmark text
+  policy: "Never train on validation/test; create a separate locked evaluation manifest and exact/near deduplicate against train before use."
+  note: "Dataset card size is not the project's final token count. Final counts come from the self-trained tokenizer and are stored in run manifests."

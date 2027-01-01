@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aether_8b_a500m"
+version = "0.2.0"
+description = "Aether-8B-A500M bilingual sparse MoE training and inference"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+  "torch>=2.5",
+  "transformers>=4.51,<5",
+  "numpy>=1.24",
+  "datasets>=3.0",
+  "tokenizers>=0.20,<1.0",
+  "accelerate>=1.0",
+  "huggingface_hub>=0.26",
+  "safetensors>=0.4",
+  "pyyaml>=6.0",
+  "tqdm>=4.66"
+]
+
+[project.optional-dependencies]
+flash-attention = ["flash-attn>=2.6"]
+
+[project.scripts]
+aether = "aether.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["configs", "aether*", "experiments*", "model*", "data*", "training*", "inference*", "evaluation*", "tokenizer*"]
+
+[tool.setuptools.package-data]
+configs = ["*.yaml"]
+data = ["sources.yaml"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.format]
+quote-style = "preserve"

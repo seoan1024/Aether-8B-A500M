@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="218" viewBox="0 0 1000 218" role="img" aria-labelledby="title desc">
+<title id="title">학습 파이프라인</title><desc id="desc">Tokenizer, pretraining, supervised fine-tuning and evaluation.</desc>
+<defs><linearGradient id="paper" x2="1" y2="1"><stop stop-color="#F9FCFE"/><stop offset="1" stop-color="#EAF2F6"/></linearGradient></defs>
+<rect x=".5" y=".5" width="999" height="217" rx="20" fill="url(#paper)" stroke="#CFDFE8"/>
+<g font-family="Segoe UI, Noto Sans KR, Malgun Gothic, Arial, sans-serif">
+<text x="28" y="30" fill="#08786C" font-size="11" font-weight="700" letter-spacing="1.8">02 / TRAINING</text>
+<text x="28" y="62" fill="#142B3C" font-size="25" font-weight="700" >학습 파이프라인</text>
+<text x="28" y="86" fill="#496476" font-size="14" font-weight="500" >기본 학습 계획 · 전체 규모 검증 전</text>
+<rect x="28" y="111" width="218" height="80" rx="13" fill="#FFFFFF" stroke="#D3E1E8"/>
+<rect x="40" y="124" width="4" height="54" rx="2" fill="#087F73"/>
+<text x="54" y="144" fill="#172D40" font-size="18" font-weight="700" >토크나이저</text>
+<text x="54" y="168" fill="#486171" font-size="13" font-weight="500" >한국어·영어 표본</text>
+<g transform="translate(209 123)" fill="none" stroke="#087F73" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h16M3 11h11M3 17h16"/></g>
+<path d="M248 151h19m-6 -5 6 5-6 5" fill="none" stroke="#628393" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="270" y="111" width="218" height="80" rx="13" fill="#FFFFFF" stroke="#D3E1E8"/>
+<rect x="282" y="124" width="4" height="54" rx="2" fill="#087F73"/>
+<text x="296" y="144" fill="#172D40" font-size="18" font-weight="700" >사전학습</text>
+<text x="296" y="168" fill="#486171" font-size="13" font-weight="500" >다음 토큰 예측</text>
+<g transform="translate(451 123)" fill="none" stroke="#087F73" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l5-7 4 3 7-11M14 3h5v5"/></g>
+<path d="M490 151h19m-6 -5 6 5-6 5" fill="none" stroke="#628393" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="512" y="111" width="218" height="80" rx="13" fill="#FFFFFF" stroke="#D3E1E8"/>
+<rect x="524" y="124" width="4" height="54" rx="2" fill="#6554B5"/>
+<text x="538" y="144" fill="#172D40" font-size="18" font-weight="700" >SFT</text>
+<text x="538" y="168" fill="#486171" font-size="13" font-weight="500" >지시·대화·검증</text>
+<g transform="translate(693 123)" fill="none" stroke="#6554B5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l9-5 9 5-9 5zM2 12l9 5 9-5M2 17l9 5 9-5"/></g>
+<path d="M732 151h19m-6 -5 6 5-6 5" fill="none" stroke="#628393" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="754" y="111" width="218" height="80" rx="13" fill="#FFFFFF" stroke="#D3E1E8"/>
+<rect x="766" y="124" width="4" height="54" rx="2" fill="#A66A14"/>
+<text x="780" y="144" fill="#172D40" font-size="18" font-weight="700" >평가</text>
+<text x="780" y="168" fill="#486171" font-size="13" font-weight="500" >한국어·검증 확인</text>
+<g transform="translate(935 123)" fill="none" stroke="#A66A14" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2l8 3v6c0 5-4 8-8 11-4-3-8-6-8-11V5zM7 11l3 3 5-6"/></g>
+</g>
+</svg>
